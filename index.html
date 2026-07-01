@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index,follow">
+<title>Privacy Policy — AutoTracker</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #1f2328;
+    --muted: #57606a;
+    --border: #d0d7de;
+    --accent: #0969da;
+    --code-bg: #f6f8fa;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0d1117;
+      --fg: #e6edf3;
+      --muted: #9198a1;
+      --border: #30363d;
+      --accent: #4493f8;
+      --code-bg: #161b22;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 40px 20px 80px; }
+  h1 { font-size: 1.9rem; line-height: 1.25; margin: 0 0 4px; }
+  h2 { font-size: 1.3rem; margin: 2.2em 0 0.6em; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  h3 { font-size: 1.05rem; margin: 1.6em 0 0.4em; }
+  a { color: var(--accent); }
+  .meta { color: var(--muted); font-size: 0.92rem; margin: 0 0 24px; }
+  .meta strong { color: var(--fg); }
+  .callout {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 6px;
+    padding: 14px 16px;
+    margin: 20px 0;
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+  table { border-collapse: collapse; width: 100%; margin: 16px 0; font-size: 0.93rem; }
+  th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--code-bg); }
+  code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; font-size: 0.9em; }
+  footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.88rem; }
+  ul { padding-left: 22px; }
+  li { margin: 4px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>Privacy Policy — AutoTracker</h1>
+  <p class="meta">
+    <strong>Effective date:</strong> 01 July 2026<br>
+    <strong>App:</strong> AutoTracker (package <code>com.seryzmey.autotracker</code>)<br>
+    <strong>Developer:</strong> SeryZmey<br>
+    <strong>Contact:</strong> <a href="mailto:sergey.kropachev@gmail.com">sergey.kropachev@gmail.com</a>
+  </p>
+
+  <h2>Summary (plain language)</h2>
+  <p>AutoTracker is an <strong>offline-first</strong> trip tracker. It records your car trips on your device and shows them on a map. <strong>Your trips and location data stay on your device.</strong> We (the developer) do not run any server, do not have an account system, and never receive, sell, or share your location or trip data. The app contains no ads and no third-party analytics or advertising SDKs.</p>
+  <p>The only time location-derived data leaves your device is to load <strong>map tiles</strong> from the map provider you select, and only to draw the map you are looking at.</p>
+
+  <h2>1. Who this policy covers</h2>
+  <p>This policy applies to the AutoTracker Android application published on Google Play. It explains what data the app accesses, why, where it is stored, and your choices.</p>
+
+  <h2>2. Data the app collects and how it is used</h2>
+  <p>All data below is processed <strong>locally on your device</strong>. It is not transmitted to the developer.</p>
+  <table>
+    <thead>
+      <tr><th>Data</th><th>Why it is used</th><th>Where it is stored</th><th>Shared?</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Precise location (GPS/network)</strong>, including latitude, longitude, altitude, accuracy, and device speed</td><td>To record a trip’s route, distance, speed, and altitude, and to show your position on the map</td><td>On-device database (Room/SQLite)</td><td>No</td></tr>
+      <tr><td><strong>Location in the background</strong></td><td>So a trip keeps recording while the app is in the background or the screen is off (see §3)</td><td>Same on-device database</td><td>No</td></tr>
+      <tr><td><strong>Derived trip statistics</strong> (duration, average/max speed, distance, timestamps)</td><td>To display and store your trip history</td><td>On-device database</td><td>No</td></tr>
+      <tr><td><strong>Vehicle data via OBD-II (optional)</strong> — vehicle speed, MAF / engine fuel rate read from an ELM327 Bluetooth adapter</td><td>To estimate live and average fuel consumption during a trip</td><td>On-device database</td><td>No</td></tr>
+      <tr><td><strong>Diagnostic logs (optional, off by default)</strong> — app event logs that may include coordinates; crash logs</td><td>Troubleshooting on your own device</td><td>Local files in the app’s storage</td><td>No</td></tr>
+    </tbody>
+  </table>
+  <p>The app does <strong>not</strong> collect contacts, messages, photos, microphone, advertising identifiers, or personal identifiers. There is no sign-in and no user account.</p>
+
+  <h2>3. Background location — prominent disclosure</h2>
+  <p>AutoTracker requests <strong>“Allow all the time” (background) location</strong> so that a trip continues to be recorded when the app is not in the foreground — for example when the screen is off or you switch to another app. Before the system permission dialog appears, the app shows an in-app disclosure describing this use. Background location is used <strong>only</strong> for the trip-recording feature described in §2 and is never used for advertising or shared with third parties. You can decline background access and still use the app in the foreground, or change the permission later in Android Settings.</p>
+
+  <h2>4. Bluetooth (optional OBD-II feature)</h2>
+  <p>If you enable the OBD-II feature, the app uses Bluetooth (<code>BLUETOOTH_CONNECT</code>) to connect to an ELM327 adapter you pair, in order to read vehicle speed and fuel-related values. Bluetooth is used solely for this connection. This feature is <strong>off by default</strong> and only becomes active when you select an engine type and a paired adapter in Settings.</p>
+
+  <h2>5. Third parties that receive data</h2>
+  <p>We do not send your data to any third party. However, to draw the map you are viewing, the app requests <strong>map tiles</strong> from the map engine you choose in Settings:</p>
+  <ul>
+    <li><strong>OpenStreetMap tiles</strong> (via osmdroid) — the default engine.</li>
+    <li><strong>MapLibre / MapTiler vector tiles</strong> — used only if you select the MapLibre engine.</li>
+  </ul>
+  <p>When a map is displayed, these tile providers necessarily receive network requests for the geographic area shown on screen (which reveals the approximate area you are viewing) and standard technical information such as your IP address, as with any online map. These providers process that data under their own privacy policies:</p>
+  <ul>
+    <li>OpenStreetMap Foundation: <a href="https://wiki.osmfoundation.org/wiki/Privacy_Policy">https://wiki.osmfoundation.org/wiki/Privacy_Policy</a></li>
+    <li>MapTiler: <a href="https://www.maptiler.com/privacy-policy/">https://www.maptiler.com/privacy-policy/</a></li>
+  </ul>
+  <p>If you use only the OpenStreetMap engine and stay within cached/offline areas, map network requests are minimized. No trip data, route, or history is ever sent to these providers.</p>
+
+  <h2>6. Data sharing and sale</h2>
+  <p>We do <strong>not</strong> sell, rent, or share your personal or location data with anyone. There is no advertising and no third-party analytics in the app.</p>
+
+  <h2>7. Data storage, retention, and deletion</h2>
+  <p>Your trips and related data are stored on your device for as long as you keep them. You are in control:</p>
+  <ul>
+    <li><strong>Delete a single trip</strong> — remove it (and its route points) from the trip history in the app.</li>
+    <li><strong>Delete everything</strong> — clear all data from within the app.</li>
+    <li><strong>Backups</strong> — any <code>.atbk</code> backup files are created only when you choose to export, and are saved to the folder you select; delete those files to remove those copies.</li>
+    <li><strong>Uninstall</strong> — removing the app deletes its on-device database and files (except backups you saved elsewhere).</li>
+  </ul>
+  <p>Because we never receive your data, there is no server-side copy for us to delete.</p>
+
+  <h2>8. Security</h2>
+  <p>Data is stored in the app’s private, sandboxed storage on your device. Map tile requests use encrypted HTTPS connections. As with any app, data on the device is also protected by your device’s own lock screen and encryption.</p>
+
+  <h2>9. Permissions and why they are requested</h2>
+  <ul>
+    <li><strong>Location (fine/coarse, and background)</strong> — record trip routes; continue recording in the background (see §3).</li>
+    <li><strong>Foreground service (location, connected device)</strong> — keep recording reliably while a trip is active.</li>
+    <li><strong>Notifications</strong> — show the ongoing trip-recording notification (Android 13+).</li>
+    <li><strong>Bluetooth</strong> — optional OBD-II adapter connection (§4).</li>
+    <li><strong>Wake lock</strong> — keep the CPU awake during a long trip so recording is not interrupted.</li>
+    <li><strong>Boot completed / battery optimization (optional)</strong> — support unattended operation on Android car head units; not required for normal phone use.</li>
+    <li><strong>Internet / network state</strong> — download map tiles.</li>
+  </ul>
+
+  <h2>10. Children</h2>
+  <p>AutoTracker is intended for a general audience of drivers and is <strong>not directed to children</strong>. We do not knowingly collect data from children.</p>
+
+  <h2>11. Your rights</h2>
+  <p>Because all data stays on your device and under your control, you can access, correct, export, or delete it at any time using the in-app features described in §7. For any questions about this policy, contact us at the email above.</p>
+
+  <h2>12. Changes to this policy</h2>
+  <p>We may update this policy as the app evolves (for example, if a new feature changes what data is used). Material changes will be reflected here with a new effective date, and the updated policy will be linked from the app’s Google Play listing.</p>
+
+  <h2>13. Contact</h2>
+  <p>Questions or requests regarding privacy: <strong><a href="mailto:sergey.kropachev@gmail.com">sergey.kropachev@gmail.com</a></strong></p>
+
+  <footer>
+    AutoTracker · Privacy Policy · Last updated: 01 July 2026
+  </footer>
+
+</div>
+</body>
+</html>
