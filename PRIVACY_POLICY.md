@@ -66,7 +66,7 @@ When a map is displayed, these tile providers necessarily receive network reques
 - MapTiler: https://www.maptiler.com/privacy-policy/
 - OpenFreeMap: https://openfreemap.org/privacy/
 
-Areas you have already viewed are kept in a cache on your device, which reduces these requests. Offline maps that you import into the app are drawn from files on your device; while the selected map is drawn from such files, no online tiles are requested. Your trips, routes, and history are not part of any tile request.
+Areas you have already viewed are kept in a cache on your device, which reduces these requests. Offline maps that you import into the app are drawn from files on your device; while the selected map is drawn from such files, no online tiles are requested. If you turn on “Switch maps automatically” on the Offline maps screen (off by default), the app may draw your offline maps, switched on or not, when there is no internet, and it draws the online map, requesting its tiles, when the car or the track is outside their coverage. Your trips, routes, and history are not part of any tile request.
 
 ### 5.2 Place names in trip names (optional, off by default)
 
@@ -119,7 +119,7 @@ Data is stored in the app’s private, sandboxed storage on your device. Map til
 - **Bluetooth** — optional OBD-II adapter connection and automatic start by Bluetooth (§4).
 - **Wake lock** — keep the CPU awake during a long trip so recording is not interrupted.
 - **Boot completed / battery optimization (optional)** — support unattended operation on Android car head units; not required for normal phone use.
-- **Internet / network state** — load map tiles and, if you enable it, look up place names (§5) and retry the lookup when a connection returns.
+- **Internet / network state** — load map tiles, switch to an offline map when there is no internet (if you turn that on) and, if you enable it, look up place names (§5) and retry the lookup when a connection returns.
 - **Storage (Android 8–9 only)** — write exported files to the Downloads folder when you export; asked for only when you export.
 
 ## 10. Children

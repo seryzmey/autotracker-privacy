@@ -120,7 +120,7 @@
     <li>MapTiler: <a href="https://www.maptiler.com/privacy-policy/">https://www.maptiler.com/privacy-policy/</a></li>
     <li>OpenFreeMap: <a href="https://openfreemap.org/privacy/">https://openfreemap.org/privacy/</a></li>
   </ul>
-  <p>Areas you have already viewed are kept in a cache on your device, which reduces these requests. Offline maps that you import into the app are drawn from files on your device; while the selected map is drawn from such files, no online tiles are requested. Your trips, routes, and history are not part of any tile request.</p>
+  <p>Areas you have already viewed are kept in a cache on your device, which reduces these requests. Offline maps that you import into the app are drawn from files on your device; while the selected map is drawn from such files, no online tiles are requested. If you turn on “Switch maps automatically” on the Offline maps screen (off by default), the app may draw your offline maps, switched on or not, when there is no internet, and it draws the online map, requesting its tiles, when the car or the track is outside their coverage. Your trips, routes, and history are not part of any tile request.</p>
 
   <h3>5.2 Place names in trip names (optional, off by default)</h3>
   <p>If — and only if — you turn on the <strong>Add location to trip name</strong> setting, the app looks up a street, district, or city name for the <strong>start point and the finish point</strong> of each trip and adds it to the automatic trip name (for example “Kyiv, Khreshchatyk St → Brovary”). To do this, over encrypted HTTPS connections:</p>
@@ -167,7 +167,7 @@
     <li><strong>Bluetooth</strong> — optional OBD-II adapter connection and automatic start by Bluetooth (§4).</li>
     <li><strong>Wake lock</strong> — keep the CPU awake during a long trip so recording is not interrupted.</li>
     <li><strong>Boot completed / battery optimization (optional)</strong> — support unattended operation on Android car head units; not required for normal phone use.</li>
-    <li><strong>Internet / network state</strong> — load map tiles and, if you enable it, look up place names (§5) and retry the lookup when a connection returns.</li>
+    <li><strong>Internet / network state</strong> — load map tiles, switch to an offline map when there is no internet (if you turn that on) and, if you enable it, look up place names (§5) and retry the lookup when a connection returns.</li>
     <li><strong>Storage (Android 8–9 only)</strong> — write exported files to the Downloads folder when you export; asked for only when you export.</li>
   </ul>
 
