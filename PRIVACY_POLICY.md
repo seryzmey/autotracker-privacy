@@ -1,6 +1,6 @@
 # Privacy Policy — AutoTracker
 
-**Effective date:** 18 December 2026
+**Effective date:** 25 December 2026
 **App:** AutoTracker (package `com.seryzmey.autotracker`)
 **Developer:** SeryZmey
 **Contact:** sergey.kropachev@gmail.com
