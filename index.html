@@ -62,21 +62,21 @@
 
   <h1>Privacy Policy — AutoTracker</h1>
   <p class="meta">
-    <strong>Effective date:</strong> 01 July 2026<br>
+    <strong>Effective date:</strong> 25 December 2026<br>
     <strong>App:</strong> AutoTracker (package <code>com.seryzmey.autotracker</code>)<br>
     <strong>Developer:</strong> SeryZmey<br>
     <strong>Contact:</strong> <a href="mailto:sergey.kropachev@gmail.com">sergey.kropachev@gmail.com</a>
   </p>
 
   <h2>Summary (plain language)</h2>
-  <p>AutoTracker is an <strong>offline-first</strong> trip tracker. It records your car trips on your device and shows them on a map. <strong>Your trips and location data stay on your device.</strong> We (the developer) do not run any server, do not have an account system, and never receive, sell, or share your location or trip data. The app contains no ads and no third-party analytics or advertising SDKs.</p>
-  <p>The only time location-derived data leaves your device is to load <strong>map tiles</strong> from the map provider you select, and only to draw the map you are looking at.</p>
+  <p>AutoTracker is an <strong>offline-first</strong> trip tracker. It records your car trips on your device and shows them on a map. <strong>Your trips and location data are stored on your device.</strong> We (the developer) do not run any server, do not have an account system, and never sell your location or trip data. We receive data from you only in a message that you choose to send us from the app (§5.3). The app contains no ads and no third-party analytics or advertising SDKs.</p>
+  <p>Location-derived data leaves your device in only three cases: (1) to load <strong>map tiles</strong> from the map provider you select (or from OpenFreeMap when MapTiler cannot serve them, see §5.1), and only to draw the map you are looking at or put into a PDF report; (2) <strong>only if you turn on the optional “Add location to trip name” setting (off by default)</strong>, the coordinates of a trip’s start and finish points are sent to a reverse-geocoding service to look up a street or city name (see §5.2); and (3) <strong>only if you attach a diagnostic log to a message to the developer</strong>, the log, which may contain coordinates, goes with that message (see §5.3).</p>
 
   <h2>1. Who this policy covers</h2>
   <p>This policy applies to the AutoTracker Android application published on Google Play. It explains what data the app accesses, why, where it is stored, and your choices.</p>
 
   <h2>2. Data the app collects and how it is used</h2>
-  <p>All data below is processed <strong>locally on your device</strong>. It is not transmitted to the developer.</p>
+  <p>All data below is stored and processed <strong>on your device</strong>. The only items that can leave your device are the limited requests to third-party services described in §5.1 and §5.2, a message with an optional diagnostic log that you choose to send to the developer (§5.3), and the app settings in Android’s own backup, if it is turned on (§7).</p>
   <table>
     <thead>
       <tr><th>Data</th><th>Why it is used</th><th>Where it is stored</th><th>Shared?</th></tr>
@@ -85,63 +85,97 @@
       <tr><td><strong>Precise location (GPS/network)</strong>, including latitude, longitude, altitude, accuracy, and device speed</td><td>To record a trip’s route, distance, speed, and altitude, and to show your position on the map</td><td>On-device database (Room/SQLite)</td><td>No</td></tr>
       <tr><td><strong>Location in the background</strong></td><td>So a trip keeps recording while the app is in the background or the screen is off (see §3)</td><td>Same on-device database</td><td>No</td></tr>
       <tr><td><strong>Derived trip statistics</strong> (duration, average/max speed, distance, timestamps)</td><td>To display and store your trip history</td><td>On-device database</td><td>No</td></tr>
-      <tr><td><strong>Vehicle data via OBD-II (optional)</strong> — vehicle speed, MAF / engine fuel rate read from an ELM327 Bluetooth adapter</td><td>To estimate live and average fuel consumption during a trip</td><td>On-device database</td><td>No</td></tr>
-      <tr><td><strong>Diagnostic logs (optional, off by default)</strong> — app event logs that may include coordinates; crash logs</td><td>Troubleshooting on your own device</td><td>Local files in the app’s storage</td><td>No</td></tr>
+      <tr><td><strong>Vehicle data via OBD-II (optional)</strong> — vehicle speed and engine fuel flow (MAF / fuel rate) read from an ELM327 Bluetooth adapter, plus up to 16 optional live parameters that you can choose to display and record: engine speed, coolant / oil / intake-air / ambient temperatures, engine load, throttle position, fuel level, odometer, engine torque, battery and control-module voltage, intake-manifold and fuel-rail pressure, and short- and long-term fuel trims</td><td>To estimate live and average fuel consumption and to show and store engine telemetry with the trip</td><td>On-device database</td><td>No</td></tr>
+      <tr><td><strong>Place names (optional, off by default)</strong> — a street / district / city text for a trip’s start and finish, looked up from their coordinates</td><td>To add the start and finish places to the automatic trip name</td><td>Result is saved in the on-device database; the coordinates sent for the lookup are described in §5.2</td><td><strong>Yes — only when you enable it (§5.2)</strong></td></tr>
+      <tr><td><strong>Diagnostic logs (optional, on by default)</strong> — app event logs that may include coordinates and place names of your trips, and the names and Bluetooth (MAC) addresses of Bluetooth devices; crash logs</td><td>Troubleshooting on your device and, if you send a log to the developer, by the developer</td><td>Local files in the app’s storage, deleted after a week by default (§7); a log you send is kept in the developer’s mailbox (§5.3)</td><td><strong>Only with the developer, if you attach it to a message (§5.3)</strong></td></tr>
+      <tr><td><strong>Message to the developer (only when you send one)</strong> — the text you write, and device and app details that the app fills in (§5.3)</td><td>To answer your question and fix problems in the app</td><td>The developer’s mailbox</td><td>Only with the developer (§5.3)</td></tr>
     </tbody>
   </table>
   <p>The app does <strong>not</strong> collect contacts, messages, photos, microphone, advertising identifiers, or personal identifiers. There is no sign-in and no user account.</p>
 
   <h2>3. Background location — prominent disclosure</h2>
-  <p>AutoTracker requests <strong>“Allow all the time” (background) location</strong> so that a trip continues to be recorded when the app is not in the foreground — for example when the screen is off or you switch to another app. Before the system permission dialog appears, the app shows an in-app disclosure describing this use. Background location is used <strong>only</strong> for the trip-recording feature described in §2 and is never used for advertising or shared with third parties. You can decline background access and still use the app in the foreground, or change the permission later in Android Settings.</p>
+  <p>AutoTracker requests <strong>“Allow all the time” (background) location</strong> so that a trip continues to be recorded when the app is not in the foreground — for example when the screen is off or you switch to another app. Before the system permission dialog appears, the app shows an in-app disclosure describing this use. Background location is used <strong>only</strong> for the trip-recording feature described in §2 and is never used for advertising, and is not shared with third parties (the only exception is the optional place-name lookup of a trip’s start and finish points, §5.2). You can decline background access and still use the app in the foreground, or change the permission later in Android Settings. Coordinates recorded in the background reach the developer only inside a diagnostic log that you choose to attach to a message (§5.3).</p>
 
-  <h2>4. Bluetooth (optional OBD-II feature)</h2>
-  <p>If you enable the OBD-II feature, the app uses Bluetooth (<code>BLUETOOTH_CONNECT</code>) to connect to an ELM327 adapter you pair, in order to read vehicle speed and fuel-related values. Bluetooth is used solely for this connection. This feature is <strong>off by default</strong> and only becomes active when you select an engine type and a paired adapter in Settings.</p>
-
-  <h2>5. Third parties that receive data</h2>
-  <p>We do not send your data to any third party. However, to draw the map you are viewing, the app requests <strong>map tiles</strong> from the map engine you choose in Settings:</p>
+  <h2>4. Bluetooth (optional features)</h2>
+  <p>Bluetooth (<code>BLUETOOTH_CONNECT</code>) is used for two optional features, both <strong>off by default</strong>:</p>
   <ul>
-    <li><strong>OpenStreetMap tiles</strong> (via osmdroid) — the default engine.</li>
-    <li><strong>MapLibre / MapTiler vector tiles</strong> — used only if you select the MapLibre engine.</li>
+    <li><strong>OBD-II</strong> — the app connects to an ELM327 adapter you pair, in order to read vehicle speed, fuel flow and the other live engine values listed in §2. It becomes active only when you select an engine type and a paired adapter in Settings.</li>
+    <li><strong>Automatic start by Bluetooth</strong> — a trip starts when your device connects to a Bluetooth device you choose, for example the car’s head unit, and can stop when it disconnects.</li>
+  </ul>
+  <p>To offer these choices, the app reads the list of devices already paired with your device; it does not search for other devices. It saves the name and Bluetooth (MAC) address of the adapter and of the devices you choose in its settings on your device (see §7 for Android’s backup of the settings). Bluetooth is used for nothing else.</p>
+
+  <h2>5. Data that leaves your device</h2>
+  <p>AutoTracker does not upload your trips, routes, or trip history to any server. Two features contact third-party services (§5.1, §5.2), and you can send a message to the developer (§5.3); each sends only the data described below.</p>
+
+  <h3>5.1 Map tiles</h3>
+  <p>To draw the map you are viewing, or the map you put into a PDF report, the app requests <strong>map tiles</strong> from the map you choose in Settings:</p>
+  <ul>
+    <li><strong>MapTiler</strong> vector tiles — the default.</li>
+    <li><strong>OpenFreeMap</strong> vector tiles — used if you choose this map, and also automatically, until the app is restarted, when MapTiler refuses to serve the app (for example, when the app’s monthly request limit is used up). The app tells you when this happens.</li>
+    <li><strong>OpenStreetMap</strong> tiles (via osmdroid) — used only if you choose this map.</li>
   </ul>
   <p>When a map is displayed, these tile providers necessarily receive network requests for the geographic area shown on screen (which reveals the approximate area you are viewing) and standard technical information such as your IP address, as with any online map. These providers process that data under their own privacy policies:</p>
   <ul>
     <li>OpenStreetMap Foundation: <a href="https://wiki.osmfoundation.org/wiki/Privacy_Policy">https://wiki.osmfoundation.org/wiki/Privacy_Policy</a></li>
     <li>MapTiler: <a href="https://www.maptiler.com/privacy-policy/">https://www.maptiler.com/privacy-policy/</a></li>
+    <li>OpenFreeMap: <a href="https://openfreemap.org/privacy/">https://openfreemap.org/privacy/</a></li>
   </ul>
-  <p>If you use only the OpenStreetMap engine and stay within cached/offline areas, map network requests are minimized. No trip data, route, or history is ever sent to these providers.</p>
+  <p>Areas you have already viewed are kept in a cache on your device, which reduces these requests. Offline maps that you import into the app are drawn from files on your device; while the selected map is drawn from such files, no online tiles are requested. If you turn on “Switch maps automatically” on the Offline maps screen (off by default), the app may draw your offline maps, switched on or not, when there is no internet, and it draws the online map, requesting its tiles, when the car or the track is outside their coverage. Your trips, routes, and history are not part of any tile request.</p>
+
+  <h3>5.2 Place names in trip names (optional, off by default)</h3>
+  <p>If — and only if — you turn on the <strong>Add location to trip name</strong> setting, the app looks up a street, district, or city name for the <strong>start point and the finish point</strong> of each trip and adds it to the automatic trip name (for example “Kyiv, Khreshchatyk St → Brovary”). To do this, over encrypted HTTPS connections:</p>
+  <ul>
+    <li>the <strong>coordinates of the start point and of the finish point</strong> (rounded to four decimal places, about 11 metres) and your app language are sent to a reverse-geocoding service. The app first asks the <strong>Android system geocoder</strong>, which is provided by your device manufacturer or by Google Play services and may contact their servers. If the system geocoder is not available (this is common on car head units) or finds no address, the app asks <strong>Nominatim</strong>, the public geocoding service run by the OpenStreetMap Foundation (nominatim.openstreetmap.org). As with any web request, the service also receives your IP address, and the app identifies itself by its name and version;</li>
+    <li>only these two points are sent — never the rest of the route, timestamps, speeds, OBD data, or any other trip data;</li>
+    <li>the answer is saved with the trip on your device. If there is no connection, the lookup is retried later;</li>
+    <li>you can turn the setting off at any time, after which nothing is sent. Trips that were already named keep their names, and you can rename or delete them.</li>
+  </ul>
+  <p>These services process the request under their own privacy policies: the OpenStreetMap Foundation (<a href="https://wiki.osmfoundation.org/wiki/Privacy_Policy">https://wiki.osmfoundation.org/wiki/Privacy_Policy</a>) and, where the system geocoder uses Google’s service, Google (<a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a>).</p>
+
+  <h3>5.3 Messages to the developer (only when you send one)</h3>
+  <p>In Settings → <strong>About</strong>, the <strong>Write to the developer</strong> button opens your own email app with a new message to <strong><a href="mailto:SeryZmey@gmail.com">SeryZmey@gmail.com</a></strong>. Nothing is sent until you send that message yourself, and you can read and change it first. The app fills in:</p>
+  <ul>
+    <li><strong>device and app details</strong>, to help find the cause of a problem: the app version and build, the device manufacturer and model, the Android version, the screen size, the app language, the selected map and the number of offline maps in use, the trip start mode, whether OBD-II and logging are on (with the engine type and the log level), and whether background location and the battery-optimisation exemption are allowed. This text contains no places, no trips, and no names or addresses of Bluetooth devices;</li>
+    <li><strong>only if you choose “With log”</strong>: the two most recent diagnostic log files, packed into one ZIP archive. The app offers this only when there are logs, and logs exist only while logging is on, which it is by default (§7). Before you choose, the app warns that a log may contain coordinates and place names of your trips and names of Bluetooth devices; it may also contain their Bluetooth (MAC) addresses.</li>
+  </ul>
+  <p>The developer also receives your email address and anything your email app adds to the message, which your email provider delivers under its own policy. The developer uses the message only to answer you and to fix problems in the app, keeps it until your question is resolved, and deletes it together with any log at any time on request: write to the address you sent it to, or to the contact in §13.</p>
+  <p>If there is no email app on the device, the app copies the address instead; with a log, on Android 10 and later, it saves the archive to the Downloads/AutoTracker folder on your device, and nothing is sent. The same message without a log can also be shown as a QR code, to send it from another device.</p>
 
   <h2>6. Data sharing and sale</h2>
-  <p>We do <strong>not</strong> sell, rent, or share your personal or location data with anyone. There is no advertising and no third-party analytics in the app.</p>
+  <p>We do <strong>not</strong> sell or rent your personal or location data, and we do not share it with anyone except for the limited requests described in §5 (map tiles, and the optional place-name lookup). There is no advertising and no third-party analytics in the app. A message you send to the developer (§5.3) is not shared with anyone.</p>
 
   <h2>7. Data storage, retention, and deletion</h2>
   <p>Your trips and related data are stored on your device for as long as you keep them. You are in control:</p>
   <ul>
     <li><strong>Delete a single trip</strong> — remove it (and its route points) from the trip history in the app.</li>
     <li><strong>Delete everything</strong> — clear all data from within the app.</li>
-    <li><strong>Backups</strong> — any <code>.atbk</code> backup files are created only when you choose to export, and are saved to the folder you select; delete those files to remove those copies.</li>
+    <li><strong>Backups</strong> — an <code>.atbk</code> backup file (a ZIP archive containing your trips and their route points) is created when you choose to back up or export, and, <strong>if you turn on the optional automatic backup (off by default)</strong>, it is also refreshed automatically when the app starts and the interval you chose (daily, every 3 days, weekly, or monthly) has passed. It is saved to the folder you select or, on devices without a folder picker, to the app’s own storage folder. The app does not upload the file anywhere; if the folder you pick is synchronised by a cloud service (for example Google Drive), that service handles the copy under its own policy. Delete the file to remove those copies.</li>
+    <li><strong>Android system backup</strong> — if Auto Backup to your Google account is turned on in your device settings, it includes only the app settings. They include the name and Bluetooth (MAC) address of the OBD-II adapter and of the devices chosen for automatic start (§4), and the folder chosen for backups; they contain no trips, routes or places. The trip database, backup archives, diagnostic logs and map caches are not included. A phone-to-phone transfer that you start on your device carries the app’s data: your trips, the settings and the backup archives, but not map files or logs.</li>
+    <li><strong>Diagnostic logs</strong> — written on your device while <strong>Logging to file</strong> is on in Settings → Diagnostics. It is on by default and records warnings and errors; log files older than a week are deleted automatically. There you can turn logging off, change the level or how long logs are kept, or delete all logs.</li>
     <li><strong>Uninstall</strong> — removing the app deletes its on-device database and files (except backups you saved elsewhere).</li>
   </ul>
-  <p>Because we never receive your data, there is no server-side copy for us to delete.</p>
+  <p>We run no server, so there is no server-side copy of your trips. The only data we may hold is a message you sent us (§5.3), which we delete on request. Requests sent to the third-party services in §5.1 and §5.2 are handled by those services under their own policies.</p>
 
   <h2>8. Security</h2>
-  <p>Data is stored in the app’s private, sandboxed storage on your device. Map tile requests use encrypted HTTPS connections. As with any app, data on the device is also protected by your device’s own lock screen and encryption.</p>
+  <p>Data is stored in the app’s private, sandboxed storage on your device. Map tile requests and place-name lookups use encrypted HTTPS connections (cleartext network traffic is disabled in the app). As with any app, data on the device is also protected by your device’s own lock screen and encryption. A message to the developer (§5.3) is sent by your email app over its own connection.</p>
 
   <h2>9. Permissions and why they are requested</h2>
   <ul>
     <li><strong>Location (fine/coarse, and background)</strong> — record trip routes; continue recording in the background (see §3).</li>
-    <li><strong>Foreground service (location, connected device)</strong> — keep recording reliably while a trip is active.</li>
+    <li><strong>Foreground service (location, connected device, data sync)</strong> — keep recording reliably while a trip is active; keep a long offline-map import running in the background.</li>
     <li><strong>Notifications</strong> — show the ongoing trip-recording notification (Android 13+).</li>
-    <li><strong>Bluetooth</strong> — optional OBD-II adapter connection (§4).</li>
+    <li><strong>Bluetooth</strong> — optional OBD-II adapter connection and automatic start by Bluetooth (§4).</li>
     <li><strong>Wake lock</strong> — keep the CPU awake during a long trip so recording is not interrupted.</li>
     <li><strong>Boot completed / battery optimization (optional)</strong> — support unattended operation on Android car head units; not required for normal phone use.</li>
-    <li><strong>Internet / network state</strong> — download map tiles.</li>
+    <li><strong>Internet / network state</strong> — load map tiles, switch to an offline map when there is no internet (if you turn that on) and, if you enable it, look up place names (§5) and retry the lookup when a connection returns.</li>
+    <li><strong>Storage (Android 8–9 only)</strong> — write exported files to the Downloads folder when you export; asked for only when you export.</li>
   </ul>
 
   <h2>10. Children</h2>
   <p>AutoTracker is intended for a general audience of drivers and is <strong>not directed to children</strong>. We do not knowingly collect data from children.</p>
 
   <h2>11. Your rights</h2>
-  <p>Because all data stays on your device and under your control, you can access, correct, export, or delete it at any time using the in-app features described in §7. For any questions about this policy, contact us at the email above.</p>
+  <p>Your trips and other app data are stored on your device and under your control: you can access, correct, export, or delete them at any time using the in-app features described in §7. To have a message you sent us deleted (§5.3), or for any questions about this policy, contact us at the email above.</p>
 
   <h2>12. Changes to this policy</h2>
   <p>We may update this policy as the app evolves (for example, if a new feature changes what data is used). Material changes will be reflected here with a new effective date, and the updated policy will be linked from the app’s Google Play listing.</p>
@@ -150,7 +184,7 @@
   <p>Questions or requests regarding privacy: <strong><a href="mailto:sergey.kropachev@gmail.com">sergey.kropachev@gmail.com</a></strong></p>
 
   <footer>
-    AutoTracker · Privacy Policy · Last updated: 01 July 2026
+    AutoTracker · Privacy Policy · Last updated: 25 December 2026
   </footer>
 
 </div>
