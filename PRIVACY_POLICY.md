@@ -3,7 +3,7 @@
 **Effective date:** 25 December 2026
 **App:** AutoTracker (package `com.seryzmey.autotracker`)
 **Developer:** SeryZmey
-**Contact:** sergey.kropachev@gmail.com
+**Contact:** SeryZmey@gmail.com
 
 ---
 
@@ -136,4 +136,4 @@ We may update this policy as the app evolves (for example, if a new feature chan
 
 ## 13. Contact
 
-Questions or requests regarding privacy: **sergey.kropachev@gmail.com**
+Questions or requests regarding privacy: **SeryZmey@gmail.com**
